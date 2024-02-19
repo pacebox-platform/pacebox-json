@@ -1,0 +1,22 @@
+package tech.mhuang.pacebox.json;
+
+import tech.mhuang.pacebox.core.dict.BasicDict;
+
+import java.util.List;
+import java.util.Map;
+
+public interface BaseJsonService {
+
+    <T> String toString(T data);
+
+    <T> Map toMap(T data);
+
+    <T>BasicDict toDict(T data);
+
+    <T> T toData(String data,Class<T> clazz);
+
+    <T> List<T> toList(String data, Class<T> clazz);
+
+
+    <T> List<Map> toListMap(List<T> data);
+}
