@@ -11,12 +11,13 @@ public interface BaseJsonService {
 
     <T> Map toMap(T data);
 
-    <T>BasicDict toDict(T data);
+    <T> BasicDict toDict(T data);
 
-    <T> T toData(String data,Class<T> clazz);
+    <T> T toData(String data, Class<T> clazz);
+
+    <T> T toData(Map map, Class<T> clazz);
 
     <T> List<T> toList(String data, Class<T> clazz);
-
 
     <T> List<Map> toListMap(List<T> data);
 }
