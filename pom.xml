@@ -5,15 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-json</artifactId>
-    <version>1.0.2-jdk24</version>
+    <version>1.0.3-jdk24</version>
     <name>pacebox-json</name>
     <description>pacebox json plugin</description>
     <url>https://gitee.com/pacebox/pacebox-oss.git</url>
     <properties>
         <project.build.sourceEncoding>utf-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>utf-8</project.reporting.outputEncoding>
-        <java.version>21</java.version>
-        <lombok.version>1.18.38</lombok.version>
+        <java.version>24</java.version>
         <pacebox.core.version>1.1.11-jdk24</pacebox.core.version>
         <slf4j.version>2.0.17</slf4j.version>
     </properties>
@@ -22,11 +21,6 @@
             <groupId>tech.mhuang.pacebox</groupId>
             <artifactId>pacebox-core</artifactId>
             <version>${pacebox.core.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>${lombok.version}</version>
         </dependency>
         <dependency>
             <artifactId>slf4j-api</artifactId>
@@ -54,12 +48,12 @@
     </developers>
     <distributionManagement>
         <repository>
-            <id>repository</id>
-            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+            <id>oss</id>
+            <url>https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/</url>
         </repository>
         <snapshotRepository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <id>oss</id>
+            <url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
         </snapshotRepository>
     </distributionManagement>
     <build>
@@ -71,7 +65,6 @@
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
-
                 </configuration>
             </plugin>
             <plugin>
@@ -95,11 +88,11 @@
             <distributionManagement>
                 <snapshotRepository>
                     <id>oss</id>
-                    <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+                    <url>https://s01.oss.sonatype.org/content/repositories/snapshots/</url>
                 </snapshotRepository>
                 <repository>
                     <id>oss</id>
-                    <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
+                    <url>https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/</url>
                 </repository>
             </distributionManagement>
             <build>
@@ -126,7 +119,7 @@
                         <version>3.2.7</version>
                         <executions>
                             <execution>
-                                <id>oss</id>
+                                <id>gpg</id>
                                 <phase>verify</phase>
                                 <goals>
                                     <goal>sign</goal>
@@ -135,14 +128,14 @@
                         </executions>
                     </plugin>
                     <plugin>
-                        <groupId>org.sonatype.plugins</groupId>
-                        <artifactId>nexus-staging-maven-plugin</artifactId>
-                        <version>1.7.0</version>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.8.0</version>
                         <extensions>true</extensions>
                         <configuration>
-                            <serverId>oss</serverId>
-                            <nexusUrl>https://oss.sonatype.org/</nexusUrl>
-                            <autoReleaseAfterClose>true</autoReleaseAfterClose>
+                            <publishingServerId>gpg</publishingServerId>
+                            <autoPublish>true</autoPublish>
+                            <waitUntil>published</waitUntil>
                         </configuration>
                     </plugin>
                 </plugins>
